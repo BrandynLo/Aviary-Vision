@@ -1,0 +1,19 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 15,
+  "pir_gpio": 17,
+  "pir_warmup_seconds": 60,
+  "motion_regions": [[[0, 0], [1, 0], [1, 1], [0, 1]]],
+  "motion_threshold": 0.003,
+  "pixel_threshold": 20,
+  "motion_frames": 2,
+  "tail_seconds": 5,
+  "max_clip_seconds": 30,
+  "inference_seconds": 0.5,
+  "bird_confidence": 0.45,
+  "model": "/usr/share/hailo-models/yolov8m_h10.hef",
+  "max_storage_gib": 8,
+  "min_free_gib": 2,
+  "retention_days": 14
+}

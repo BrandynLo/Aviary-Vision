@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Recording{% endblock %}
+{% block content %}
+<h1>{{ clip.started | utc }}</h1>
+<div class="player">
+  <video controls playsinline preload="metadata" src="{{ url_for('video', clip_id=clip.id) }}"></video>
+  <svg id="boxes" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+</div>
+<h2>Bird detections</h2>
+{% if events %}
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Clip position</th><th scope="col">Observed</th><th scope="col">Confidence</th></tr></thead>
+  <tbody>
+  {% for event in events %}
+  <tr>
+    <td><button type="button" data-offset="{{ event.offset }}">{{ '%.2f' | format(event.offset) }} s</button></td>
+    <td>{{ event.observed | utc }}</td>
+    <td>{{ '%.1f%%' | format(event.confidence * 100) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>No bird detections in this clip.</p>
+{% endif %}
+<script id="events" type="application/json">{{ events | tojson }}</script>
+<script src="{{ url_for('static', filename='player.js') }}" defer></script>
+{% endblock %}

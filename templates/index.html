@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Recordings</h1>
+<nav aria-label="Recording filters">
+  <a href="{{ url_for('index') }}" {% if not birds_only %}aria-current="page"{% endif %}>All recordings</a>
+  <a href="{{ url_for('index', birds=1) }}" {% if birds_only %}aria-current="page"{% endif %}>Bird detections</a>
+</nav>
+{% if clips %}
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Recorded</th><th scope="col">Length</th><th scope="col">Detections</th><th scope="col">Highest confidence</th></tr></thead>
+  <tbody>
+  {% for clip in clips %}
+  <tr>
+    <th scope="row"><a href="{{ url_for('recording', clip_id=clip.id) }}">{{ clip.started | utc }}</a></th>
+    <td>{{ '%.1f' | format(clip.duration) }} s</td>
+    <td>{{ clip.hits }}</td>
+    <td>{{ ('%.0f%%' | format(clip.best * 100)) if clip.best is not none else '—' }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>{% if birds_only %}No bird detections on this page.{% else %}No recordings on this page.{% endif %}</p>
+{% endif %}
+{% if page > 1 or more %}
+<nav aria-label="Recording pages">
+  {% if page > 1 %}<a href="{{ url_for('index', page=page-1, birds=1 if birds_only else None) }}">Newer</a>{% endif %}
+  {% if more %}<a href="{{ url_for('index', page=page+1, birds=1 if birds_only else None) }}">Older</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

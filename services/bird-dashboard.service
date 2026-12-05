@@ -1,0 +1,11 @@
+[Unit]
+Description=Bird Monitor dashboard
+
+[Service]
+WorkingDirectory=%h/bird-monitor
+ExecStart=/usr/bin/python3 -m waitress --listen=0.0.0.0:8080 --call dashboard:create_app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
