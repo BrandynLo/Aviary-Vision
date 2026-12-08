@@ -256,3 +256,9 @@ systemctl --user start bird-monitor.service
 ```powershell
 scp brandyn@aviary.local:ir-night-test.jpg .
 ```
+
+**Configure online:**
+```powershell
+brandyn@Aviary:~ $ systemctl --user start bird-monitor.service
+brandyn@Aviary:~ $ systemctl --user show bird-monitor.service -p ActiveState -p SubState -p NRestarts
+```
