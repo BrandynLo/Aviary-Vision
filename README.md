@@ -224,3 +224,35 @@ Cleanup runs on recorder startup, after a clip finishes, and about once a minute
 | [`dashboard.py`](dashboard.py) | Serves recording pages and MP4 files through Flask. |
 | [`templates/`](templates/) and [`static/player.js`](static/player.js) | Render the recordings and draw bird boxes during playback. |
 | [`services/`](services/) | Starts the recorder and dashboard through systemd. |
+
+## Nighttime IR Camera Test
+
+I tested the Camera Module 3 Wide NoIR after dark. With the IR illuminator aimed directly at the feeder, the image lost detail in the brightest areas. I adjusted the light while watching a live preview until the feeder openings and perch were visible.
+
+| Before adjustment | After adjustment |
+| :---: | :---: |
+| <img width="97" height="138" alt="image" src="https://github.com/user-attachments/assets/21891bba-3369-4398-a5a6-757ec84dce6a" /> | <img width="146" height="189" alt="image" src="https://github.com/user-attachments/assets/17bd4d18-40aa-4a86-88f6-a0d6f24c8bed" /> |
+### Reproduce the test
+
+**1. Start the live preview on the Pi.** SSH into Aviary and stop Bird Monitor to free the camera.
+
+```bash
+systemctl --user stop bird-monitor.service
+rpicam-vid -n -t 0 --width 1280 --height 720 --framerate 15 \
+  --codec libav --libav-format mpegts -o 'tcp://0.0.0.0:8888?listen=1'
+```
+
+**2. Adjust the light while watching VLC.** On Windows, select **Media → Open Network Stream** and enter `tcp://aviary.local:8888`. Aim the illuminator until you can see detail around the feeder and perch.
+
+**3. Capture a still and resume recording.** Press **Ctrl+C** in the SSH session to stop the preview, then run these commands on the Pi.
+
+```bash
+rpicam-still -n -t 3000 -o ~/ir-night-test.jpg
+systemctl --user start bird-monitor.service
+```
+
+**4. Copy the photo to Windows.** Run this in a local PowerShell window.
+
+```powershell
+scp brandyn@aviary.local:ir-night-test.jpg .
+```
